@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknologi Rekayasa Perangkat Lunak - PNP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: linear-gradient(135deg, #3d4f66 0%, #2c3a4d 100%);
+            padding: 1.2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+        }
+
+        .brand-text {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            padding: 0.5rem 1.2rem !important;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border-radius: 5px;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fff !important;
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #fff !important;
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        .btn-hubungi {
+            border: 2px solid #5dd9e8 !important;
+            color: #5dd9e8 !important;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 25px !important;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-hubungi:hover {
+            background-color: #5dd9e8 !important;
+            color: #2c3a4d !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 3rem 0;
+            border-bottom: 3px solid #5dd9e8;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #2c3a4d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .hero-section h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: #5dd9e8;
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 4rem 0;
+        }
+
+        .description-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #555;
+            text-align: justify;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3a4d;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .aspect-list {
+            list-style: none;
+            counter-reset: aspect-counter;
+            padding-left: 0;
+        }
+
+        .aspect-list li {
+            counter-increment: aspect-counter;
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .aspect-list li::before {
+            content: counter(aspect-counter) ".";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #5dd9e8;
+        }
+
+        .aspect-title {
+            font-weight: 600;
+            color: #2c3a4d;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .aspect-description {
+            color: #666;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #5dd9e8 0%, #4ac5d4 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(93, 217, 232, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-top-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(93, 217, 232, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .description-text {
+                font-size: 1rem;
+            }
+
+            .navbar-brand {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .brand-text {
+                font-size: 0.85rem;
+                text-align: center;
+            }
+
+            .aspect-list li {
+                padding-left: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="container text-center">
+            <h1>DESKRIPSI PRODI</h1>
+        </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="content-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <p class="description-text">
+                        Program studi D4 Teknologi Rekayasa Perangkat Lunak pada jurusan Teknologi Informasi memiliki latar belakang yang kuat dalam menghasilkan tenaga ahli di bidang pengembangan perangkat lunak. Di era informasi digital dan teknologi yang terus berkembang pesat, kebutuhan akan perangkat lunak berkualitas tinggi semakin meningkat. Oleh karena itu, program studi ini dirancang untuk memberikan pemahaman mendalam tentang konsep-konsep dasar teknologi rekayasa perangkat lunak, metodologi pengembangan, kebutuhan, analisis sistem desain, pengujian perangkat lunak, dan manajemen proyek perangkat lunak. Aspek-aspek latar belakang dari program studi D4 Teknologi Rekayasa Perangkat Lunak mencakup beberapa hal yang mendasari pendirian program ini.
+                    </p>
+
+                    <p class="section-title">Berikut adalah beberapa aspek kunci :</p>
+
+                    <ol class="aspect-list">
+                        <li>
+                            <div class="aspect-title">Kebutuhan Industri</div>
+                            <div class="aspect-description">
+                                Permintaan akan profesional di bidang rekayasa perangkat lunak terus meningkat seiring dengan perkembangan teknologi informasi. Perusahaan-perusahaan membutuhkan pengembang perangkat lunak yang terampil untuk mengembangkan solusi teknologi yang inovatif dan berkualitas tinggi.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Kompleksitas Perangkat Lunak</div>
+                            <div class="aspect-description">
+                                Perangkat lunak modern semakin kompleks dan terintegrasi dengan berbagai sistem. Oleh karena itu, dibutuhkan pemahaman mendalam tentang metodologi pengembangan perangkat lunak yang efektif untuk menghadapi tantangan ini.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Kualitas dan Keamanan</div>
+                            <div class="aspect-description">
+                                Kualitas perangkat lunak sangat penting untuk menghindari masalah dan kerentanan yang dapat merugikan pengguna. Program studi ini menekankan pada praktik pengembangan yang berfokus pada kualitas, pengujian, dan keamanan perangkat lunak.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Teknologi Terkini</div>
+                            <div class="aspect-description">
+                                Program ini mencakup pemahaman tentang teknologi terkini dalam industri perangkat lunak, seperti Agile, DevOps, teknologi cloud, pengembangan aplikasi mobile, dan keamanan siber. Mahasiswa diajarkan tentang tren terbaru untuk mempersiapkan mereka menghadapi tantangan masa depan.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Kerja Sama Industri</div>
+                            <div class="aspect-description">
+                                Kerja sama dengan industri membantu program studi memahami kebutuhan aktual pasar kerja. Ini juga memberikan kesempatan bagi mahasiswa untuk berinteraksi dengan praktisi industri, mengikuti magang, dan menerapkan pengetahuan mereka dalam lingkungan nyata.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Pengembangan Keterampilan Soft Skills</div>
+                            <div class="aspect-description">
+                                Selain keterampilan teknis, program ini juga menekankan pengembangan keterampilan interpersonal, komunikasi, dan pemecahan masalah. Keterampilan ini penting dalam kolaborasi tim dan dalam beradaptasi dengan perubahan teknologi.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Pengalaman Praktis</div>
+                            <div class="aspect-description">
+                                Program ini seringkali menyertakan proyek-proyek praktis dalam kurikulum, memungkinkan mahasiswa untuk mengembangkan perangkat lunak nyata dan mendapatkan pengalaman langsung dalam pengembangan perangkat lunak.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Pemahaman Bisnis</div>
+                            <div class="aspect-description">
+                                Mahasiswa juga diajarkan tentang aspek-aspek bisnis dalam pengembangan perangkat lunak, termasuk analisis kebutuhan pengguna, manajemen proyek, dan pengelolaan sumber daya.
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="aspect-title">Pengajaran Oleh Ahli</div>
+                            <div class="aspect-description">
+                                Program studi ini biasanya melibatkan dosen dan instruktur yang memiliki pengalaman industri dan pengetahuan mendalam dalam bidang rekayasa perangkat lunak. Ini membantu mahasiswa mendapatkan wawasan dari para ahli yang berpengalaman.
+                            </div>
+                        </li>
+                    </ol>
+
+                    <p class="description-text" style="margin-top: 2rem;">
+                        Dengan mempertimbangkan latar belakang ini, program studi D4 Teknologi Rekayasa Perangkat Lunak bertujuan untuk menghasilkan lulusan yang siap menghadapi tantangan dalam dunia pengembangan perangkat lunak dan berkontribusi dalam menciptakan solusi teknologi yang inovatif dan berkelanjutan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
